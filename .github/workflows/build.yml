@@ -15,9 +15,13 @@ on:
       - 'metadata-docs/**'
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -34,26 +38,22 @@ jobs:
       - name: Run build script
         run: python build.py
 
-      - name: Push artifacts to build branch
+      - name: Assemble site
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-          # Collect only the files needed for the site
           mkdir -p _site
           cp index.html phone-surveys.html main.css _site/
           cp providers.csv collections.csv _site/
           cp *.pdf _site/ 2>/dev/null || true
           cp -r metadata-docs _site/
+          ls -la _site   # handy for debugging
 
-          # Force-push the site contents to the build branch
-          cd _site
-          git init
-          git checkout -b build
-          git add .
-          git commit -m "Build from ${GITHUB_SHA::7}"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push --force origin build
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -63,19 +63,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout build branch
-        uses: actions/checkout@v4
-        with:
-          ref: build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

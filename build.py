@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 build.py — Reads providers.csv and collections.csv, then updates the
-PROVIDERS and COLLECTIONS arrays inside index.html.
+PROVIDERS_FALLBACK and COLLECTIONS_FALLBACK arrays inside index.html.
+Those are what the page shows when it cannot read the CSV files, for example
+when it is opened straight from disk.
 
 Usage:
     python build.py
@@ -47,15 +49,15 @@ def read_collections(path):
                 "id": row["id"].strip(),
                 "name": row["name"].strip(),
                 "provider": row["provider"].strip(),
-                "language": row["language"].strip(),
-                "type": row["type"].strip(),
+                "language": row["language"].strip().lower(),
+                "type": row["type"].strip().lower(),
                 "format": row["format"].strip(),
                 "hours": hours,
                 "items": int(items_raw) if items_raw else None,
                 "description": row["description"].strip(),
                 "yearStart": int(row["year_start"].strip()),
                 "yearEnd": int(row["year_end"].strip()),
-                "themes": [t.strip() for t in row["themes"].strip().split(";") if t.strip()],
+                "themes": [t.strip() for t in re.split(r"[|,;]", row["themes"]) if t.strip()],
                 "processingStatus": row.get("processing_status", "").strip(),
             })
     return rows
@@ -70,22 +72,19 @@ def to_js_array(name, data, indent=0):
 
 
 def inject_into_html(html, providers_js, collections_js):
-    """Replace the PROVIDERS and COLLECTIONS arrays in the HTML."""
-    # Match from "const PROVIDERS = [" through "];"
-    html = re.sub(
-        r"const PROVIDERS = \[.*?\];",
-        providers_js,
-        html,
-        count=1,
-        flags=re.DOTALL,
-    )
-    html = re.sub(
-        r"const COLLECTIONS = \[.*?\];",
-        collections_js,
-        html,
-        count=1,
-        flags=re.DOTALL,
-    )
+    """Replace the *_FALLBACK arrays in the HTML. Stop if one is missing."""
+    for name, js in (("PROVIDERS_FALLBACK", providers_js),
+                     ("COLLECTIONS_FALLBACK", collections_js)):
+        js = js.replace("</", "<\\/")  # text in the data must not end the script
+        html, count = re.subn(
+            rf"const {name} = \[.*?\n[ \t]*\];",
+            lambda _: js,
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+        if count != 1:
+            sys.exit(f"Error: {name} array not found in index.html.")
     return html
 
 
@@ -100,8 +99,8 @@ def main():
 
     print(f"Read {len(providers)} providers, {len(collections)} collections.")
 
-    providers_js = to_js_array("PROVIDERS", providers)
-    collections_js = to_js_array("COLLECTIONS", collections)
+    providers_js = to_js_array("PROVIDERS_FALLBACK", providers)
+    collections_js = to_js_array("COLLECTIONS_FALLBACK", collections)
 
     html = INDEX_HTML.read_text(encoding="utf-8")
     updated = inject_into_html(html, providers_js, collections_js)

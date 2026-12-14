@@ -13,6 +13,7 @@ on:
       - 'main.css'
       - '*.pdf'
       - 'metadata-docs/**'
+      - 'assets/**'
 
 permissions:
   contents: read
@@ -45,6 +46,7 @@ jobs:
           cp providers.csv collections.csv _site/
           cp *.pdf _site/ 2>/dev/null || true
           cp -r metadata-docs _site/
+          cp -r assets _site/
           ls -la _site   # handy for debugging
 
       - name: Setup Pages

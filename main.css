@@ -1684,3 +1684,5 @@ body:not([data-tab="browse"]) .hero :is(.hero-subtitle, .line, p.lead, .hero-cta
 
 /* ── FOOTER LINKS ── */
 .site-footer a { color: rgba(255, 255, 255, 0.85); }
+
+.license-header p + p { margin-top: 0.75rem; }

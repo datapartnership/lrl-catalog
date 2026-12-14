@@ -86,8 +86,6 @@
       <div class="hero-content">
         <h1 class="display-4">Low Resource Language Data Catalog</h1>
         <h2 class="hero-subtitle">Licensed Audio and Text Datasets for AI Model Training</h2>
-        <div class="line"></div>
-        <p class="lead">Ethically licensed data in underrepresented languages, for researchers and organizations working on AI for social good.</p>
         <div class="cta-row">
           <a href="#browse" class="hero-cta"
             onclick="document.querySelector('.filter-bar').scrollIntoView({ behavior: scrollMode() })">Browse collections</a>
@@ -120,14 +118,6 @@
 
     <!-- ===================== BROWSE TAB ===================== -->
     <div class="tab-panel active" id="panel-browse">
-
-      <section class="provider-summary" aria-labelledby="provider-summary-title">
-        <div class="provider-summary-head">
-          <h2 id="provider-summary-title">Data providers</h2>
-          <a href="#providers">View all</a>
-        </div>
-        <ul id="provider-summary-list"></ul>
-      </section>
 
       <div class="filter-bar">
         <div class="filter-search-wrap">
@@ -164,9 +154,9 @@
             <label for="filter-status">Status</label>
             <select class="filter-select" id="filter-status" onchange="applyFilters()">
               <option value="">All</option>
-              <option value="Completed">Completed</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Not Started">Not Started</option>
+              <option value="Completed">Ready</option>
+              <option value="In Progress">Processing</option>
+              <option value="Not Started">In Processing Backlog</option>
             </select>
           </div>
         </div>
@@ -421,7 +411,7 @@
 
       <div class="api-section">
 <h3>Finding what to request</h3>
-<p>Browse the catalog on this site to choose a collection. Each collection page shows its ID and a few sample files. To list every file ID in a collection, call <code>GET /api/catalog/collections/{id}/files</code>, which needs no sign-in. File IDs also appear as <code>@id</code> in query results.</p>
+<p>Browse the catalog on this site to choose a collection. To list every file ID in a collection, call <code>GET /api/catalog/collections/{id}/files</code>, which needs no sign-in. File IDs also appear as <code>@id</code> in query results.</p>
       </div>
 
       <div class="api-section">
@@ -702,11 +692,6 @@ if (res.status === 429) {
             and structured transcriptions paired with audio for ASR training.</p>
         </div>
         <div class="about-card">
-          <h4>Access</h4>
-          <p>All metadata is freely browsable. Data downloads require registration and acceptance of the data use
-            agreement -- see licensing restrictions on the "license" tab.</p>
-        </div>
-        <div class="about-card">
           <h4>Contributing</h4>
           <p>We welcome new data contributions. If your organization produces low-resource language content and would
             like to make it available for research, please <a href="mailto:datapartnership@worldbank.org">contact us</a>
@@ -747,15 +732,12 @@ if (res.status === 429) {
       <div class="apply-section" id="apply">
         <h3>Apply to Access Datasets</h3>
         <div class="line" style="margin: 0.75rem auto 1.5rem;"></div>
-        <p>Researchers, academic institutions, and organizations working on AI for social good can apply for access to
-          these datasets. The application process involves submitting a research proposal, demonstrating ethical data
-          handling practices, and committing to open-source publication of derived insights. We prioritize applications
-          that show potential for significant impact on global development challenges and align with the Gates
+        <p>Researchers, academic institutions, and organizations working on AI for social good can apply. Applicants should
+          demonstrate ethical data handling practices and commit to open-source publication of derived insights. We prioritize
+          applications that show potential for significant impact on global development challenges and align with the Gates
           Foundation's mission.</p>
         <a href="https://forms.office.com/pages/responsepage.aspx?id=wP6iMWsmZ0y1bieW2PWcNq6Bkaust-xEo3D1Bjoo_NpUM1VFODFXVTBaRlFOVTZMRVZDOURaSVVRSi4u&route=shorturl"
           class="hero-cta" target="_blank" rel="noopener">Submit Application</a>
-        <p class="apply-note"><em>Applications are reviewed on a rolling basis. Typical response time is 2–3 weeks.</em>
-        </p>
       </div>
     </div>
 
@@ -770,7 +752,7 @@ if (res.status === 429) {
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <h6>Malawi LRL Catalog</h6>
+        <h6>Language Data Catalog</h6>
         <ul>
           <li><a href="#browse">Browse Data</a></li>
           <li><a href="#api">API Docs</a></li>
@@ -794,7 +776,7 @@ if (res.status === 429) {
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 Malawi Low-Resource Language Data Catalog. Licensed language data for non-commercial research.
+      © 2026 Low Resource Language Data Catalog. Licensed language data for non-commercial research.
     </div>
   </footer>
 
@@ -809,8 +791,6 @@ if (res.status === 429) {
     const CSV_PROVIDERS   = 'providers.csv';
     const CSV_COLLECTIONS = 'collections.csv';
 
-    const TYPE_ICONS  = { "audio": "🎧", "video": "🎬", "text": "📄", "audio & text": "🎙️", radio: "📻", news: "📰", books: "📚", surveys: "📋" };
-    const TYPE_ICON_CLASSES = { "audio": "radio", "video": "books", "text": "news", "audio & text": "surveys" };
     const TYPE_LABELS = { radio: "Radio & Podcasts", news: "News Articles", books: "Books", surveys: "Household Surveys" };
 
     // ══════════════════════════════════════════════════════════════
@@ -826,43 +806,43 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "The Times Group",
-    "type": "Media Organisation - Print & Digital",
+    "type": "Print & Digital Media",
     "description": "A private media company that produces news articles, opinion pieces, and investigative reporting in both English and Chichewa, offering a rich written corpus of contemporary Malawian language. It publishes The Daily Times and Malawi News."
   },
   {
     "id": "nation_publications",
     "name": "Nation Publication Limited",
-    "type": "Media Organisation - Print & Digital",
+    "type": "Print & Digital Media",
     "description": "Publishers of The Nation and Weekend Nation newspapers. A major source of Chichewa and English news, feature writing, and editorial content covering politics, economics, culture, and society in Malawi."
   },
   {
     "id": "radio_islam",
     "name": "Radio Islam",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A private radio station broadcasting in Chichewa and Yao, with programming that includes news, religious content, community affairs, call-in shows, and cultural programmes."
   },
   {
     "id": "twr",
     "name": "Transworld Radio",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "An international Christian broadcaster with a significant Malawian presence. It produces programming in several Malawian languages, including Chichewa, Tumbuka, and Yao, featuring educational content, health programming, storytelling, and agricultural extension shows."
   },
   {
     "id": "mbc",
     "name": "Malawi Broadcasting Station",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "Malawi's national public broadcaster operating MBC Radio 1 and MBC Radio 2. As the state broadcaster, MBC produces content in several Malawian languages, including news bulletins, parliamentary coverage, drama, and educational programming."
   },
   {
     "id": "yoneco_fm",
     "name": "YONECO",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "Youth Net and Counselling (YONECO) operates a community radio station focusing on youth empowerment, gender issues, and human rights. Broadcasts primarily in Chichewa and Yao from Zomba district."
   },
   {
     "id": "nyanthepa",
     "name": "Nyanthepa Community Radio",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A community radio station serving Mzimba and surrounding areas. It broadcasts in various languages, with programming on agriculture, health, education, and local governance."
   },
   {
@@ -886,31 +866,31 @@ if (res.status === 429) {
   {
     "id": "montfort",
     "name": "Montfort Media",
-    "type": "Media Organisation - Print & Digital",
+    "type": "Print & Digital Media",
     "description": "A Catholic media organisation producing print, radio, and multimedia content in Chichewa and other local languages. Its output includes books, pamphlets, audio dramas, educational materials, and community development content."
   },
   {
     "id": "zodiak",
     "name": "Zodiak Broadcasting Station",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A private media company operating Zodiak Radio and Zodiak Television. It produces news, talk shows, current affairs programmes, and entertainment content in Chichewa and English, providing both broadcast and digital media content."
   },
   {
     "id": "kuwale",
     "name": "Kuwala FM",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A private radio station broadcasting news, talk shows, music, and public affairs programming in English and Chichewa, with a focus on current events and social issues in Malawi."
   },
   {
     "id": "capital_fm",
     "name": "Capital FM",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A private radio station based in Blantyre. It broadcasts news, talk shows, music, and public affairs programmes in English and Chichewa, including political discussions, interviews, and cultural content. It is one of the oldest private commercial radio stations in Malawi."
   },
   {
     "id": "maria",
     "name": "Radio Maria",
-    "type": "Media Organisation - Broadcaster",
+    "type": "Broadcasters",
     "description": "A Christian radio station based in Mangochi and operating in Malawi since 24 August 1999. It produces religious and community-oriented programming, including Bible reading and interpretation in Chichewa"
   },
   {
@@ -925,6 +905,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Abambo a m'baibulo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -942,6 +923,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Amayi a m'baibulo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -959,6 +941,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Anthu Woyera mumpingo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -976,6 +959,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Bible Quiz",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -993,6 +977,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Bwalo la abambo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1010,6 +995,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Bwalo la achinyamata",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1027,6 +1013,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Bwalo la amayi",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1045,6 +1032,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Bwalo la ana",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1062,6 +1050,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Catholic Charismatic",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1079,6 +1068,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Chilungamo ndi mtendere",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1098,6 +1088,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Chitukuko cha ulimi",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1117,6 +1108,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Jubilee",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1135,6 +1127,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Katekisimu wa katolika",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1153,6 +1146,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Katekisimu wa ana",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1171,6 +1165,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kucheza ndi omvera",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1190,6 +1185,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kudziwa za chikhalidwe",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1208,6 +1204,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kulimbana ndi HIV",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1226,6 +1223,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kuwerenga, Kugawana ndi Kusinkhasinkha mawu a Mulungu",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1243,6 +1241,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kuyenda ndo Mofolo woyera tsiku ndi tsiku",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1260,6 +1259,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Kwaya ya sabata ino",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1277,6 +1277,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Legio ya Amayi Maria",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1294,6 +1295,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Limana",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1311,6 +1313,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mabungwe amumpingo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1328,6 +1331,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mafuno abwino",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1345,6 +1349,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Malamulo a Eklezia Katolika",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1362,6 +1367,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Maphunsiro a Democracy",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1379,6 +1385,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mariatona Pompopompo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1396,6 +1403,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mbiri ya mpingo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1414,6 +1422,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Moyo wa chikhristu",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1432,6 +1441,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Moyo wa m'banja",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1450,6 +1460,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mphindi 7 kuyenda ndi Ambuye Yesu",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1467,6 +1478,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mpingo ndi anthu",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1486,6 +1498,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Mwambo wa msembe ya ukaristia",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1503,6 +1516,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "News Bulletins -Audios",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1525,6 +1539,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "News Bulletins-Text",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "text",
@@ -1547,6 +1562,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Njira ya mtanda",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1564,6 +1580,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Nkhani za nyengo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1582,6 +1599,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Nthawi ya ulaliki",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1599,6 +1617,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Program yapadera",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1616,6 +1635,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Tidziwane ndi atumiki a Mulungu",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1633,6 +1653,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Tidziwe matanthauzo a maina",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1650,6 +1671,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Tiphunzitseni kupemphera",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1668,6 +1690,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Tisamalire chilengedwe",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1685,6 +1708,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Za mtima woyerayera wa Ambuye",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1702,6 +1726,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Zamaphunziro",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1721,6 +1746,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Zaumoyo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1738,6 +1764,7 @@ if (res.status === 429) {
   {
     "id": "maria",
     "name": "Zisudzo",
+    "nameEnglish": "",
     "provider": "Radio Maria",
     "language": "chichewa",
     "type": "audio",
@@ -1755,6 +1782,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "chichewa",
     "type": "audio & text",
@@ -1777,6 +1805,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Headlines Summaries",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "chichewa",
     "type": "audio & text",
@@ -1795,6 +1824,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Evening News with Interviews",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "chichewa",
     "type": "audio & text",
@@ -1818,6 +1848,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Evening Recap",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "chichewa",
     "type": "audio & text",
@@ -1836,6 +1867,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "english",
     "type": "audio & text",
@@ -1858,6 +1890,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Headlines Summaries",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "english",
     "type": "audio & text",
@@ -1876,6 +1909,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Evening News with Interviews",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "english",
     "type": "audio & text",
@@ -1899,6 +1933,7 @@ if (res.status === 429) {
   {
     "id": "mij",
     "name": "Evening Recap",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Journalism",
     "language": "english",
     "type": "audio & text",
@@ -1917,6 +1952,7 @@ if (res.status === 429) {
   {
     "id": "kuwale",
     "name": "Radio Programs",
+    "nameEnglish": "",
     "provider": "Kuwala FM",
     "language": "chichewa",
     "type": "audio",
@@ -1938,6 +1974,7 @@ if (res.status === 429) {
   {
     "id": "capital_fm",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Capital FM",
     "language": "chichewa",
     "type": "text",
@@ -1958,6 +1995,7 @@ if (res.status === 429) {
   {
     "id": "capital_fm",
     "name": "Health Talk Program",
+    "nameEnglish": "",
     "provider": "Capital FM",
     "language": "chichewa",
     "type": "audio",
@@ -1975,6 +2013,7 @@ if (res.status === 429) {
   {
     "id": "capital_fm",
     "name": "Mingoli",
+    "nameEnglish": "",
     "provider": "Capital FM",
     "language": "chichewa",
     "type": "audio",
@@ -1995,6 +2034,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "News Inserts",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2015,6 +2055,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Za Mmadera",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2033,6 +2074,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Dotolo wa Pa wayilesi",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2050,6 +2092,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Kanthu Nkhama",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2065,6 +2108,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Miyambo ndi Chikhalidwe",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2088,6 +2132,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Pa Majiga",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2107,6 +2152,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Khalidwe la Msilamu",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2124,6 +2170,7 @@ if (res.status === 429) {
   {
     "id": "mbc",
     "name": "Ulimi Wa Lero",
+    "nameEnglish": "",
     "provider": "Malawi Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -2142,6 +2189,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Chichewa Learner's Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2159,6 +2207,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Chichewa Teacher's Guide Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2176,6 +2225,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Chichewa Syllabi",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2195,6 +2245,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Supplementary Children Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2214,6 +2265,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Health Education Radio Programs",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "audio",
@@ -2233,6 +2285,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Science & Technology Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2252,6 +2305,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Social Studies & Civic Education Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2272,6 +2326,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Entrepreneurship Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2289,6 +2344,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Climate Change Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2308,6 +2364,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Tourism, Culture & Heritage Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2326,6 +2383,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Agriculture Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2344,6 +2402,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Health & Wellbeing Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2362,6 +2421,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Sports Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2380,6 +2440,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Arts Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2398,6 +2459,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Inspiration & Research Books",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2416,6 +2478,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Curriculum Support Documents",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "text",
@@ -2436,6 +2499,7 @@ if (res.status === 429) {
   {
     "id": "mie",
     "name": "Educational Video Lessons",
+    "nameEnglish": "",
     "provider": "Malawi Institute of Education",
     "language": "chichewa",
     "type": "video",
@@ -2457,6 +2521,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa",
     "type": "audio & text",
@@ -2472,6 +2537,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Talking Points",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa",
     "type": "audio",
@@ -2487,6 +2553,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "News Review",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa",
     "type": "audio",
@@ -2502,6 +2569,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Business today",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2519,6 +2587,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Bwalo la achinyamata",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2537,6 +2606,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Chakudya ndi moyo",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2554,6 +2624,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Chenicheni nchiti",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2572,6 +2643,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Chisilamu ndi matenda a EDZI",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2590,6 +2662,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Chivumbulutso",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2607,6 +2680,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Choonadi ndi chiti",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2624,6 +2698,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Contemporary issues",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2645,6 +2720,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "FIQH",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2662,6 +2738,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Ife ndi asilamu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2679,6 +2756,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Islamic hardtalk",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2696,6 +2774,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Islamic organisations",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2714,6 +2793,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Kaundula wa za umoyo",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2732,6 +2812,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Lamulo ndi inu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2749,6 +2830,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Liwu la amayi",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2767,6 +2849,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Mafunso ndi mayankho",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2784,6 +2867,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Mapata atatu achisilamu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2801,6 +2885,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Matanthauzo a ma Hadith",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2818,6 +2903,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Mbiri ya Aneneri",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2835,6 +2921,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Miyambo ya chisilamu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2852,6 +2939,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Mlendo wathu sabata ino",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2870,6 +2958,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Moyo ndi mpamba",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2888,6 +2977,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Moyo wa m'banja",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2906,6 +2996,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Ndaona malemba",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2923,6 +3014,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Ndilankhuleni",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2942,6 +3034,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Ndondomeko ya Hajj",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2959,6 +3052,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Nkhani zobisika",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2976,6 +3070,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Nyenyezi za chisilamu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -2993,6 +3088,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "TAFSEER",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3010,6 +3106,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tamvani program",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3028,6 +3125,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "TAWHEED-CHICHEWA",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3045,6 +3143,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "The boiling pot",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3065,6 +3164,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tingathe program 1 10 3.46 OK",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3082,6 +3182,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tidziwe za chisilamu",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3099,6 +3200,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Timasukirane",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3118,6 +3220,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tingathe",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3136,6 +3239,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Titsitsimuke a Malawi",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3153,6 +3257,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tiwalangize bwanji",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3172,6 +3277,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Tsogolo la mtsikana",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3191,6 +3297,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Ulimi ndi chilengedwe",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3209,6 +3316,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Women magazine",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3227,6 +3335,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Youth magazine",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3245,6 +3354,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "zambiri za Jumah",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3262,6 +3372,7 @@ if (res.status === 429) {
   {
     "id": "radio_islam",
     "name": "Zisankho 2014",
+    "nameEnglish": "",
     "provider": "Radio Islam",
     "language": "chichewa, some arabic",
     "type": "audio",
@@ -3279,6 +3390,7 @@ if (res.status === 429) {
   {
     "id": "nation_publications",
     "name": "Nation on Sunday",
+    "nameEnglish": "",
     "provider": "Nation Publication Limited",
     "language": "chichewa",
     "type": "text",
@@ -3303,6 +3415,7 @@ if (res.status === 429) {
   {
     "id": "nation_publications",
     "name": "Weekend Nation",
+    "nameEnglish": "",
     "provider": "Nation Publication Limited",
     "language": "chichewa",
     "type": "text",
@@ -3323,6 +3436,7 @@ if (res.status === 429) {
   {
     "id": "nation_publications",
     "name": "Fuko",
+    "nameEnglish": "",
     "provider": "Nation Publication Limited",
     "language": "chichewa",
     "type": "text",
@@ -3344,6 +3458,7 @@ if (res.status === 429) {
   {
     "id": "montfort",
     "name": "Mkwaso Newspaper Articles",
+    "nameEnglish": "",
     "provider": "Montfort Media",
     "language": "chichewa",
     "type": "text",
@@ -3367,6 +3482,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Malawi News",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "text",
@@ -3389,6 +3505,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Malawi News",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "text",
@@ -3411,6 +3528,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Radio Skimmer Recordings",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "audio",
@@ -3431,6 +3549,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Radio Skimmer Recordings",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "audio",
@@ -3451,6 +3570,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Ana Ife",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3470,6 +3590,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Apaulendo",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3489,6 +3610,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Danga Langa",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3506,6 +3628,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Dziko la Mkaka ndi Uchi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3525,6 +3648,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "From the Terraces",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3545,6 +3669,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Zakumudzi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3562,6 +3687,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Geni Nkujiya",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3579,6 +3705,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Glam 265",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3597,6 +3724,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Zimakhala Bwanji",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3614,6 +3742,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Home Managers",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3633,6 +3762,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Hot Current",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3650,6 +3780,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Infotainment",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3667,6 +3798,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Islamic Life",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3684,6 +3816,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "It Can Be You",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3701,6 +3834,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Kwagwanji",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3722,6 +3856,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "LA 40",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3740,6 +3875,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mapemphero",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3757,6 +3893,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mdyangu",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3774,6 +3911,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mfumukazi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3791,6 +3929,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Umoyo wa Amayi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3809,6 +3948,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mind Power",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3827,6 +3967,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mitekete",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3845,6 +3986,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mtedzamtedza",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3862,6 +4004,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "My Game",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3879,6 +4022,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "On the Tee",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3896,6 +4040,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Peer Chat",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3914,6 +4059,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Sports Update",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3931,6 +4077,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Investigation",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3950,6 +4097,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Sports Arena",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3967,6 +4115,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Spotlight",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -3984,6 +4133,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Survivor",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4002,6 +4152,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tchutchutchu",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4019,6 +4170,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Thanzi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4036,6 +4188,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "The Constitution",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4055,6 +4208,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "The Plan",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4070,6 +4224,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tikudziweni",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4087,6 +4242,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Sports Update (2)",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4104,6 +4260,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Exclusive",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4121,6 +4278,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tilondoloze",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4139,6 +4297,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "ANA IFE",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "chichewa",
     "type": "video",
@@ -4158,6 +4317,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Ana Ife",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4177,6 +4337,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Apaulendo",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4194,6 +4355,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Danga Langa",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4213,6 +4375,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Dziko la Mkaka ndi Uchi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4233,6 +4396,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "From the Terraces",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4250,6 +4414,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Zakumudzi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4267,6 +4432,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Geni Nkujiya",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4285,6 +4451,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Glam 265",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4302,6 +4469,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Zimakhala Bwanji",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4319,6 +4487,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Home Managers",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4338,6 +4507,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Hot Current",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4355,6 +4525,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Infotainment",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4372,6 +4543,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Islamic Life",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4389,6 +4561,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "It Can Be You",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4406,6 +4579,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Kwagwanji",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4427,6 +4601,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "LA 40",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4445,6 +4620,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mapemphero",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4462,6 +4638,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mdyangu",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4479,6 +4656,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mfumukazi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4496,6 +4674,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Umoyo wa Amayi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4514,6 +4693,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mind Power",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4532,6 +4712,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mitekete",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4550,6 +4731,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Mtedzamtedza",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4567,6 +4749,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "My Game",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4584,6 +4767,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "On the Tee",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4601,6 +4785,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Peer Chat",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4619,6 +4804,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Sports Update",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4636,6 +4822,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Investigation",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4655,6 +4842,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Sports Arena",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4672,6 +4860,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Spotlight",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4689,6 +4878,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Survivor",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4707,6 +4897,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tchutchutchu",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4724,6 +4915,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Thanzi",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4741,6 +4933,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "The Constitution",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4759,6 +4952,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "The Plan",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4779,6 +4973,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tikudziweni",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4797,6 +4992,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Sports Update (2)",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4814,6 +5010,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Times Exclusive",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4831,6 +5028,7 @@ if (res.status === 429) {
   {
     "id": "times_group",
     "name": "Tilondoloze",
+    "nameEnglish": "",
     "provider": "The Times Group",
     "language": "english",
     "type": "video",
@@ -4849,6 +5047,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Gender Based Violence",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4866,6 +5065,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Health",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4883,6 +5083,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Governance",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4903,6 +5104,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Business and Economics",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4921,6 +5123,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Environment",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4940,6 +5143,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Agriculture",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4957,6 +5161,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Entertainment",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4974,6 +5179,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Women Empowerment",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -4991,6 +5197,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Girls Empowerment",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5008,6 +5215,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Youth Empowerment",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5025,6 +5233,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Sports",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5042,6 +5251,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Parenting",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5059,6 +5269,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Education",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5076,6 +5287,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Youth and Development",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5094,6 +5306,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Child Protection",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5111,6 +5324,7 @@ if (res.status === 429) {
   {
     "id": "yoneco_fm",
     "name": "Culture",
+    "nameEnglish": "",
     "provider": "YONECO",
     "language": "chichewa",
     "type": "audio & text",
@@ -5128,6 +5342,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Africa Imba",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5146,6 +5361,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Baibulo Liyankha",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5163,6 +5379,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Cakudya cha Uzimu",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5180,6 +5397,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Mlendo Wathu",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5199,6 +5417,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Ndamasulidwa",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5216,6 +5435,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Ndife Amodzi",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5236,6 +5456,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Nkhani Mwatsatanetsatane",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5254,6 +5475,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Nkhani za Masewera",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5272,6 +5494,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Nkhomliro ya Mau",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5289,6 +5512,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Nzeru Pachuma",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5307,6 +5531,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Sewero",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5327,6 +5552,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Ubale Wanga ndi TWR",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5345,6 +5571,7 @@ if (res.status === 429) {
   {
     "id": "twr",
     "name": "Zokhudza a Malawi",
+    "nameEnglish": "",
     "provider": "Transworld Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5365,6 +5592,7 @@ if (res.status === 429) {
   {
     "id": "doi",
     "name": "Boma Lathu",
+    "nameEnglish": "",
     "provider": "Malawi Department of Information",
     "language": "chichewa",
     "type": "text",
@@ -5394,6 +5622,7 @@ if (res.status === 429) {
   {
     "id": "doi",
     "name": "Department of Information Film Media Collection",
+    "nameEnglish": "",
     "provider": "Malawi Department of Information",
     "language": "chichewa",
     "type": "video",
@@ -5411,6 +5640,7 @@ if (res.status === 429) {
   {
     "id": "zodiak",
     "name": "Morning News Bulletin",
+    "nameEnglish": "",
     "provider": "Zodiak Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -5442,6 +5672,7 @@ if (res.status === 429) {
   {
     "id": "zodiak",
     "name": "Afternoon News Bulletin",
+    "nameEnglish": "",
     "provider": "Zodiak Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -5473,6 +5704,7 @@ if (res.status === 429) {
   {
     "id": "zodiak",
     "name": "Evening News Bulletin",
+    "nameEnglish": "",
     "provider": "Zodiak Broadcasting Station",
     "language": "chichewa",
     "type": "audio",
@@ -5504,6 +5736,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5524,6 +5757,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Religion",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5544,6 +5778,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Agriculture",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5565,6 +5800,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Mayi Wangwiro",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5585,6 +5821,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Ankhoswe",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5605,6 +5842,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Climate change programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5627,6 +5865,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Youth programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5647,6 +5886,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Economic Empowerment",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5667,6 +5907,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Human Rights and Gender Based Violence",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5686,6 +5927,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Sports",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5703,6 +5945,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Health",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5721,6 +5964,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Mbiri (History) programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5739,6 +5983,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Politics",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5756,6 +6001,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Education",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chichewa",
     "type": "audio",
@@ -5774,6 +6020,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "News Bulletins",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5794,6 +6041,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Religion",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5813,6 +6061,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Agriculture",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5833,6 +6082,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Mayi Wangwiro",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5853,6 +6103,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Ankhoswe",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5873,6 +6124,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Climate change programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5895,6 +6147,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Youth programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5915,6 +6168,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Economic Empowerment",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5935,6 +6189,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Human Rights and Gender Based Violence",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5954,6 +6209,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Sports",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5971,6 +6227,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Health",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -5989,6 +6246,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Mbiri (History) programs",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -6007,6 +6265,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Politics",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -6024,6 +6283,7 @@ if (res.status === 429) {
   {
     "id": "nyanthepa",
     "name": "Education",
+    "nameEnglish": "",
     "provider": "Nyanthepa Community Radio",
     "language": "chisena",
     "type": "audio",
@@ -6042,6 +6302,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey (Round 1)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "audio",
@@ -6065,6 +6326,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey (Round 2)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "audio",
@@ -6089,6 +6351,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey Transcriptions (Round 1)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "text",
@@ -6112,6 +6375,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey Transcriptions (Round 2)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "text",
@@ -6136,6 +6400,7 @@ if (res.status === 429) {
   {
     "id": "moict",
     "name": "Newspaper Articles",
+    "nameEnglish": "",
     "provider": "Ministry of Information and Communications Technology",
     "language": "chichewa",
     "type": "text",
@@ -6165,6 +6430,7 @@ if (res.status === 429) {
   {
     "id": "moict",
     "name": "Public Events Media",
+    "nameEnglish": "",
     "provider": "Ministry of Information and Communications Technology",
     "language": "chichewa",
     "type": "video",
@@ -6185,6 +6451,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey (Round 3)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "audio",
@@ -6209,6 +6476,7 @@ if (res.status === 429) {
   {
     "id": "nso",
     "name": "High Frequency Phone Survey Transcriptions (Round 3)",
+    "nameEnglish": "",
     "provider": "National Statistics Office",
     "language": "chichewa",
     "type": "text",
@@ -6274,6 +6542,7 @@ if (res.status === 429) {
       return {
         id:          row.id          || '',
         name:        row.name        || '',
+        nameEnglish: (row.name_english || '').trim(),
         provider:    (row.provider   || '').trim(),
         language:    (row.language   || '').toLowerCase().trim(),
         type:        (row.type       || '').toLowerCase().trim(),
@@ -6414,11 +6683,12 @@ if (res.status === 429) {
         ['Format', c.format],
         ['Size', size],
         ['Years', c.yearStart ? `${c.yearStart}–${c.yearEnd}` : ''],
-        ['Status', c.processingStatus],
+        ['Status', STATUS_LABELS[c.processingStatus]],
         ['Themes', c.themes.join(', ')],
       ].filter(([, value]) => value);
       dialog.querySelector('.details-body').innerHTML = `
         <h3 id="details-title">${c.name}</h3>
+        ${c.nameEnglish ? `<p class="name-english">${c.nameEnglish}</p>` : ''}
         <p>${c.description}</p>
         <dl class="facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
         <a class="hero-cta" href="#apply" onclick="this.closest('dialog').close()">Apply for Access</a>`;
@@ -6451,27 +6721,12 @@ if (res.status === 429) {
       if (event.target === event.currentTarget && outside) event.currentTarget.close();
     });
 
-    // Home page: number of providers of each type, linking to that group
-    function renderProviderSummary() {
-      const counts = new Map();
-      PROVIDERS.forEach(p => counts.set(p.type, (counts.get(p.type) || 0) + 1));
-      document.getElementById('provider-summary-list').innerHTML = [...counts].map(([type, count]) =>
-        `<li><button type="button" data-group="group-${type.replace(/[^a-z0-9]/gi, '-').toLowerCase()}">
-          <strong>${count}</strong><span>${type}</span></button></li>`).join('');
-    }
+    const STATUS_LABELS = { 'Completed': 'Ready', 'In Progress': 'Processing', 'Not Started': 'In Processing Backlog' };
 
-    document.getElementById('provider-summary-list').addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      location.hash = 'providers';
-      setTimeout(() => {  // after the tab has switched
-        document.getElementById(button.dataset.group).scrollIntoView({ behavior: scrollMode() });
-      }, 50);
-    });
-
+    // "Chichewa · Audio · Religion +1"
     function processingStatusTag(status) {
       const statusClass = PROCESSING_STATUS_CLASSES.get(status);
-      return statusClass ? `<span class="tag status ${statusClass}">${status}</span>` : '';
+      return statusClass ? `<span class="tag status ${statusClass}">${STATUS_LABELS[status]}</span>` : '';
     }
 
     function renderCards(collections, page) {
@@ -6498,14 +6753,12 @@ if (res.status === 429) {
       grid.innerHTML = pageItems.map(c => {
         const prov      = getProvider(c.provider);
         const sizeLabel = c.hours ? `${c.hours} hrs audio` : `${(c.items || 0).toLocaleString()} items`;
-        const icon      = TYPE_ICONS[c.type] || '📁';
-        const typeLabel = TYPE_LABELS[c.type] || c.type;
         return `
           <div class="catalog-card" data-language="${c.language}" data-type="${c.type}" data-provider="${c.provider}">
             <div class="card-header-bar">
-              <div class="card-icon ${TYPE_ICON_CLASSES[c.type] || c.type}">${icon}</div>
               <div class="card-title-block">
                 <h3>${c.name}</h3>
+                ${c.nameEnglish ? `<div class="name-english">${c.nameEnglish}</div>` : ''}
                 <div class="provider-name">${prov?.name || c.provider}</div>
               </div>
             </div>
@@ -6514,7 +6767,7 @@ if (res.status === 429) {
               <div class="card-tags">
                 ${processingStatusTag(c.processingStatus)}
                 <span class="tag lang">${c.language}</span>
-                <span class="tag type">${typeLabel}</span>
+                <span class="tag type">${TYPE_LABELS[c.type] || c.type}</span>
                 <span class="tag">${c.format}</span>
                 ${c.themes.slice(0, 2).map(t => `<span class="tag theme">${t}</span>`).join('')}
                 ${c.themes.length > 2 ? `<span class="tag">+${c.themes.length - 2}</span>` : ''}
@@ -6576,6 +6829,7 @@ if (res.status === 429) {
         if (theme && !c.themes.map(t => t.toLowerCase()).includes(theme.toLowerCase())) return false;
         if (q && !(
           c.name.toLowerCase().includes(q)       ||
+          (c.nameEnglish || '').toLowerCase().includes(q) ||
           c.description.toLowerCase().includes(q)||
           c.language.includes(q)
         )) return false;
@@ -6670,7 +6924,7 @@ if (res.status === 429) {
                   ? `<table class="collection-table">
                       <thead><tr>
                         <th>Collection</th><th>Description</th><th>Language</th>
-                        <th>Type</th><th>Processing</th><th>Size</th><th>Period</th>
+                        <th>Type</th><th>Status</th><th>Size</th><th>Period</th>
                       </tr></thead>
                       <tbody>${tableRows}</tbody>
                     </table>`
@@ -6787,7 +7041,6 @@ if (res.status === 429) {
       document.getElementById('filter-status').disabled = !COLLECTIONS.some(c => c.processingStatus);
       renderCards(COLLECTIONS);
       renderProviders();
-      renderProviderSummary();
     }
 
     // Render immediately with fallback data — page always works

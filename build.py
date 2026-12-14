@@ -48,6 +48,7 @@ def read_collections(path):
             rows.append({
                 "id": row["id"].strip(),
                 "name": row["name"].strip(),
+                "nameEnglish": (row.get("name_english") or "").strip(),
                 "provider": row["provider"].strip(),
                 "language": row["language"].strip().lower(),
                 "type": row["type"].strip().lower(),
